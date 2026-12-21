@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>SnowWhite</title>
+<style>
+:root{color-scheme:light;--card:#f4f7fb;--line:#dbe3ee;--text:#1a2233;--muted:#6b7689;--accent:#4f8fe8;--danger:#e5534b}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--text);font-family:-apple-system,system-ui,sans-serif}
+.s{display:none;max-width:560px;margin:0 auto;padding:20px 16px 40px;position:relative;z-index:2}
+.s.on{display:block}
+h1{font-size:24px;margin:8px 0 14px}
+input,select,textarea{width:100%;padding:14px;margin:6px 0;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font-size:16px}
+button{width:100%;padding:14px;margin:6px 0;border:0;border-radius:12px;background:var(--accent);color:#fff;font-size:16px;font-weight:600}
+.g{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.sm{width:auto;padding:8px 12px;font-size:14px}
+.r{display:flex;gap:8px;align-items:center}.r input{flex:1}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.m{color:var(--muted);font-size:13px;margin-top:4px;word-break:break-word;white-space:pre-wrap}
+.msg{color:var(--danger);font-size:14px;min-height:20px}
+.h{color:var(--muted);font-size:13px}
+.t{display:flex;justify-content:space-between;align-items:center}.t button{width:auto;margin:0}
+.hide{display:none!important}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.f{position:absolute;top:-12px;border-radius:50%;background:#9fbfe0;box-shadow:0 0 3px rgba(159,191,224,.6);animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(30px,110vh,0)}}
+</style>
+</head>
+<body>
+<div id="snow"></div>
+
+<section id="setup" class="s">
+  <h1>Create your vault</h1>
+  <p class="h">Choose a master password. It is never saved, so if you forget it, your data cannot be recovered.</p>
+  <input id="p1" type="password" placeholder="Master password (8+ characters)">
+  <input id="p2" type="password" placeholder="Confirm master password">
+  <button onclick="create()">Create vault</button>
+  <div id="sm" class="msg"></div>
+</section>
+
+<section id="login" class="s">
+  <h1>Unlock vault</h1>
+  <input id="pw" type="password" placeholder="Master password" onkeydown="if(event.key==='Enter')unlock()">
+  <button onclick="unlock()">Unlock</button>
+  <div id="lm" class="msg"></div>
+</section>
+
+<section id="app" class="s">
+  <div class="t"><h1>SnowWhite</h1><button class="g sm" onclick="lock()">Lock</button></div>
+  <input id="q" placeholder="Search" oninput="render()">
+  <button id="tg" onclick="toggleAdd()">+ Add entry</button>
+  <div id="form" class="c hide">
+    <select id="type" onchange="typeChanged()">
+      <option value="password">Password</option>
+      <option value="info">Personal info</option>
+    </select>
+    <input id="title" placeholder="Title (e.g. Gmail)">
+    <input id="user" placeholder="Username / email (optional)">
+    <div class="r"><input id="secret" placeholder="Password or value"><button class="g sm" onclick="gen()">Generate</button></div>
+    <textarea id="notes" placeholder="Notes (optional)"></textarea>
+    <button onclick="add()">Save entry</button>
+    <div id="am" class="msg"></div>
+  </div>
+  <div id="list"></div>
+</section>
